@@ -1,0 +1,147 @@
+.kanbanBoard {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.column {
+  background: var(--card-bg);
+  border-radius: 12px;
+  padding: 1rem;
+  min-height: 400px;
+  box-shadow: 0 2px 8px var(--shadow-color);
+}
+
+.columnHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 2px solid var(--border-color);
+}
+
+.columnHeader h3 {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text-color);
+}
+
+.count {
+  background: var(--button-secondary-bg);
+  color: var(--text-secondary);
+  padding: 0.25rem 0.5rem;
+  border-radius: 12px;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.columnContent {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.card {
+  background: var(--input-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 0.75rem;
+  cursor: grab;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px var(--shadow-color);
+}
+
+.card:active {
+  cursor: grabbing;
+}
+
+.cardHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.5rem;
+}
+
+.priority {
+  font-size: 0.7rem;
+  padding: 0.2rem 0.5rem;
+  border-radius: 4px;
+  font-weight: 500;
+}
+
+.priority.low {
+  background: #e3f2fd;
+  color: #1976d2;
+}
+
+.priority.medium {
+  background: #fff3e0;
+  color: #f57c00;
+}
+
+.priority.high {
+  background: #ffebee;
+  color: #d32f2f;
+}
+
+[data-theme='dark'] .priority.low {
+  background: #1e3a5f;
+  color: #64b5f6;
+}
+
+[data-theme='dark'] .priority.medium {
+  background: #4a3728;
+  color: #ffb74d;
+}
+
+[data-theme='dark'] .priority.high {
+  background: #4a2828;
+  color: #ef5350;
+}
+
+.deleteBtn {
+  background: none;
+  border: none;
+  color: var(--text-secondary);
+  font-size: 1.2rem;
+  cursor: pointer;
+  padding: 0;
+  line-height: 1;
+  opacity: 0.6;
+  transition: opacity 0.2s, color 0.2s;
+}
+
+.deleteBtn:hover {
+  opacity: 1;
+  color: #d32f2f;
+}
+
+.cardText {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--text-color);
+  word-break: break-word;
+}
+
+.dueDate {
+  margin-top: 0.5rem;
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+}
+
+@media (max-width: 768px) {
+  .kanbanBoard {
+    grid-template-columns: 1fr;
+  }
+
+  .column {
+    min-height: 200px;
+  }
+}

@@ -1,0 +1,199 @@
+.dateView {
+  margin-top: 1rem;
+}
+
+.groupByToggle {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+  padding: 0.75rem;
+  background: var(--card-bg);
+  border-radius: 8px;
+  box-shadow: 0 2px 8px var(--shadow-color);
+}
+
+.label {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  margin-right: 0.5rem;
+}
+
+.toggleBtn {
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--border-color);
+  background: var(--button-secondary-bg);
+  color: var(--text-color);
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  transition: all 0.2s;
+}
+
+.toggleBtn:hover {
+  background: var(--button-secondary-hover);
+}
+
+.toggleBtn.active {
+  background: var(--primary-color);
+  color: white;
+  border-color: var(--primary-color);
+}
+
+.dateGroup {
+  margin-bottom: 1.5rem;
+}
+
+.dateHeader {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text-color);
+  margin: 0 0 0.75rem 0;
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid var(--primary-color);
+}
+
+.todoList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.todoItem {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  background: var(--card-bg);
+  border-radius: 8px;
+  box-shadow: 0 2px 4px var(--shadow-color);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.todoItem:hover {
+  transform: translateX(4px);
+  box-shadow: 0 4px 8px var(--shadow-color);
+}
+
+.todoItem.completed {
+  opacity: 0.6;
+}
+
+.todoItem.completed .todoText {
+  text-decoration: line-through;
+}
+
+.checkbox {
+  width: 18px;
+  height: 18px;
+  cursor: pointer;
+  accent-color: var(--primary-color);
+}
+
+.todoContent {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.todoText {
+  font-size: 0.9rem;
+  color: var(--text-color);
+}
+
+.todoMeta {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.priority,
+.status {
+  font-size: 0.7rem;
+  padding: 0.15rem 0.4rem;
+  border-radius: 4px;
+  font-weight: 500;
+}
+
+.priority.low {
+  background: #e3f2fd;
+  color: #1976d2;
+}
+
+.priority.medium {
+  background: #fff3e0;
+  color: #f57c00;
+}
+
+.priority.high {
+  background: #ffebee;
+  color: #d32f2f;
+}
+
+.status.todo {
+  background: #fce4ec;
+  color: #c2185b;
+}
+
+.status.in-progress {
+  background: #e8f5e9;
+  color: #388e3c;
+}
+
+.status.done {
+  background: #e0e0e0;
+  color: #616161;
+}
+
+[data-theme='dark'] .priority.low {
+  background: #1e3a5f;
+  color: #64b5f6;
+}
+
+[data-theme='dark'] .priority.medium {
+  background: #4a3728;
+  color: #ffb74d;
+}
+
+[data-theme='dark'] .priority.high {
+  background: #4a2828;
+  color: #ef5350;
+}
+
+[data-theme='dark'] .status.todo {
+  background: #4a2840;
+  color: #f48fb1;
+}
+
+[data-theme='dark'] .status.in-progress {
+  background: #1b3d2f;
+  color: #81c784;
+}
+
+[data-theme='dark'] .status.done {
+  background: #3a3a3a;
+  color: #9e9e9e;
+}
+
+.deleteBtn {
+  background: none;
+  border: none;
+  color: var(--text-secondary);
+  font-size: 1.2rem;
+  cursor: pointer;
+  padding: 0;
+  line-height: 1;
+  opacity: 0.6;
+  transition: opacity 0.2s, color 0.2s;
+}
+
+.deleteBtn:hover {
+  opacity: 1;
+  color: #d32f2f;
+}
+
+.empty {
+  text-align: center;
+  color: var(--text-secondary);
+  padding: 2rem;
+}

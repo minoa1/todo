@@ -1,0 +1,199 @@
+.item {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem;
+  background: var(--card-bg);
+  border-radius: 10px;
+  box-shadow: 0 1px 4px var(--shadow-color);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.item:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px var(--shadow-color);
+}
+
+.item.completed {
+  opacity: 0.7;
+}
+
+.item.completed .text {
+  text-decoration: line-through;
+  color: var(--text-secondary);
+}
+
+.checkbox {
+  width: 24px;
+  height: 24px;
+  border: 2px solid var(--border-color);
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s;
+  flex-shrink: 0;
+}
+
+.checkbox:hover {
+  border-color: var(--primary-color);
+}
+
+.item.completed .checkbox {
+  background: var(--primary-color);
+  border-color: var(--primary-color);
+}
+
+.checkmark {
+  color: white;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.content {
+  flex: 1;
+  min-width: 0;
+}
+
+.text {
+  display: block;
+  font-size: 1rem;
+  color: var(--text-color);
+  word-break: break-word;
+}
+
+.meta {
+  display: flex;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.priority {
+  font-size: 0.75rem;
+  padding: 0.25rem 0.5rem;
+  border-radius: 4px;
+  font-weight: 500;
+}
+
+.priority.low {
+  background: #e3f2fd;
+  color: #1976d2;
+}
+
+.priority.medium {
+  background: #fff3e0;
+  color: #f57c00;
+}
+
+.priority.high {
+  background: #ffebee;
+  color: #d32f2f;
+}
+
+.dueDate {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+}
+
+.dueDate.overdue {
+  color: #d32f2f;
+  font-weight: 600;
+}
+
+.actions {
+  display: flex;
+  gap: 0.5rem;
+  flex-shrink: 0;
+}
+
+.editButton,
+.deleteButton,
+.saveButton,
+.cancelButton {
+  padding: 0.4rem 0.75rem;
+  border: none;
+  border-radius: 6px;
+  font-size: 0.8rem;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.editButton {
+  background: var(--button-secondary-bg);
+  color: var(--text-color);
+}
+
+.editButton:hover {
+  background: var(--button-secondary-hover);
+}
+
+.deleteButton {
+  background: #ffebee;
+  color: #d32f2f;
+}
+
+.deleteButton:hover {
+  background: #ffcdd2;
+}
+
+.saveButton {
+  background: var(--primary-color);
+  color: white;
+}
+
+.saveButton:hover {
+  background: var(--primary-hover);
+}
+
+.cancelButton {
+  background: var(--button-secondary-bg);
+  color: var(--text-color);
+}
+
+.cancelButton:hover {
+  background: var(--button-secondary-hover);
+}
+
+.editForm {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.editInput {
+  padding: 0.5rem 0.75rem;
+  border: 2px solid var(--border-color);
+  border-radius: 6px;
+  font-size: 1rem;
+  background: var(--input-bg);
+  color: var(--text-color);
+}
+
+.editInput:focus {
+  outline: none;
+  border-color: var(--primary-color);
+}
+
+.editOptions {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.editSelect,
+.editDate {
+  padding: 0.4rem 0.6rem;
+  border: 2px solid var(--border-color);
+  border-radius: 6px;
+  font-size: 0.875rem;
+  background: var(--input-bg);
+  color: var(--text-color);
+}
+
+.editActions {
+  display: flex;
+  gap: 0.5rem;
+}

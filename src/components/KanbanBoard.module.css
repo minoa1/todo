@@ -11,6 +11,13 @@
   padding: 1rem;
   min-height: 400px;
   box-shadow: 0 2px 8px var(--shadow-color);
+  transition: box-shadow 0.2s, border-color 0.2s;
+  border: 2px solid transparent;
+}
+
+.column.dropTarget {
+  border-color: var(--primary-color);
+  box-shadow: 0 4px 12px var(--shadow-color), inset 0 0 0 2px var(--primary-color);
 }
 
 .columnHeader {
@@ -42,6 +49,28 @@
   display: flex;
   flex-direction: column;
   gap: 0.75rem;
+  min-height: 200px;
+}
+
+/* Empty Column State */
+.emptyColumn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1rem;
+  color: var(--text-secondary);
+  opacity: 0.6;
+}
+
+.emptyIcon {
+  font-size: 2rem;
+  margin-bottom: 0.5rem;
+}
+
+.emptyText {
+  font-size: 0.8rem;
+  text-align: center;
 }
 
 .card {
@@ -50,7 +79,8 @@
   border-radius: 8px;
   padding: 0.75rem;
   cursor: grab;
-  transition: transform 0.2s, box-shadow 0.2s;
+  transition: transform 0.2s, box-shadow 0.2s, opacity 0.2s;
+  animation: cardSlideIn 0.3s ease-out;
 }
 
 .card:hover {
@@ -60,6 +90,12 @@
 
 .card:active {
   cursor: grabbing;
+}
+
+.card.dragging {
+  opacity: 0.5;
+  transform: scale(0.98);
+  box-shadow: 0 8px 24px var(--shadow-color);
 }
 
 .cardHeader {
@@ -130,10 +166,37 @@
   word-break: break-word;
 }
 
+/* Card Tags */
+.cardTags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  margin-top: 0.5rem;
+}
+
+.tagBadge {
+  font-size: 0.65rem;
+  padding: 0.1rem 0.35rem;
+  border-radius: 3px;
+  color: white;
+  font-weight: 500;
+}
+
 .dueDate {
   margin-top: 0.5rem;
   font-size: 0.75rem;
   color: var(--text-secondary);
+}
+
+@keyframes cardSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 @media (max-width: 768px) {

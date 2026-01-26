@@ -6,7 +6,8 @@
   background: var(--card-bg);
   border-radius: 10px;
   box-shadow: 0 1px 4px var(--shadow-color);
-  transition: transform 0.2s, box-shadow 0.2s;
+  transition: transform 0.2s, box-shadow 0.2s, opacity 0.3s;
+  animation: slideIn 0.3s ease-out;
 }
 
 .item:hover {
@@ -32,23 +33,31 @@
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  transition: background 0.2s, border-color 0.2s;
+  transition: background 0.2s, border-color 0.2s, transform 0.2s;
   flex-shrink: 0;
 }
 
 .checkbox:hover {
   border-color: var(--primary-color);
+  transform: scale(1.05);
+}
+
+.checkbox:focus-visible {
+  outline: 2px solid var(--primary-color);
+  outline-offset: 2px;
 }
 
 .item.completed .checkbox {
   background: var(--primary-color);
   border-color: var(--primary-color);
+  animation: checkPop 0.3s ease-out;
 }
 
 .checkmark {
   color: white;
   font-size: 14px;
   font-weight: bold;
+  animation: checkAppear 0.2s ease-out;
 }
 
 .content {
@@ -92,6 +101,21 @@
   color: #d32f2f;
 }
 
+[data-theme='dark'] .priority.low {
+  background: #1e3a5f;
+  color: #64b5f6;
+}
+
+[data-theme='dark'] .priority.medium {
+  background: #4a3728;
+  color: #ffb74d;
+}
+
+[data-theme='dark'] .priority.high {
+  background: #4a2828;
+  color: #ef5350;
+}
+
 .dueDate {
   font-size: 0.75rem;
   color: var(--text-secondary);
@@ -100,6 +124,57 @@
 .dueDate.overdue {
   color: #d32f2f;
   font-weight: 600;
+}
+
+/* Tag Display */
+.tagDisplay {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-top: 0.5rem;
+}
+
+.tagBadge {
+  font-size: 0.7rem;
+  padding: 0.15rem 0.4rem;
+  border-radius: 4px;
+  color: white;
+  font-weight: 500;
+}
+
+/* Edit Form Tags */
+.editTags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.tagChip {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.25rem 0.5rem;
+  background: var(--input-bg);
+  border: 2px solid transparent;
+  border-radius: 12px;
+  font-size: 0.75rem;
+  color: var(--text-color);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.tagChip:hover {
+  background: var(--button-secondary-hover);
+}
+
+.tagChip.selected {
+  background: color-mix(in srgb, var(--tag-color) 15%, var(--card-bg));
+}
+
+.tagDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
 }
 
 .actions {
@@ -117,7 +192,14 @@
   border-radius: 6px;
   font-size: 0.8rem;
   cursor: pointer;
-  transition: background 0.2s;
+  transition: background 0.2s, transform 0.1s;
+}
+
+.editButton:active,
+.deleteButton:active,
+.saveButton:active,
+.cancelButton:active {
+  transform: scale(0.95);
 }
 
 .editButton {
@@ -136,6 +218,15 @@
 
 .deleteButton:hover {
   background: #ffcdd2;
+}
+
+[data-theme='dark'] .deleteButton {
+  background: #4a2828;
+  color: #ef5350;
+}
+
+[data-theme='dark'] .deleteButton:hover {
+  background: #5a3333;
 }
 
 .saveButton {
@@ -196,4 +287,38 @@
 .editActions {
   display: flex;
   gap: 0.5rem;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes checkPop {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.2);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes checkAppear {
+  from {
+    opacity: 0;
+    transform: scale(0);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
 }

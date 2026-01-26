@@ -1,20 +1,30 @@
 import { TodoProvider } from './context/TodoContext'
+import { useKeyboardShortcuts } from './hooks/useKeyboardShortcuts'
+import ErrorBoundary from './components/ErrorBoundary'
 import TodoForm from './components/TodoForm'
 import TodoFilter from './components/TodoFilter'
 import TodoList from './components/TodoList'
 import KanbanBoard from './components/KanbanBoard'
 import Calendar from './components/Calendar'
 import ThemeToggle from './components/ThemeToggle'
+import UndoRedo from './components/UndoRedo'
+import DataManager from './components/DataManager'
 import './App.css'
 
 function AppContent() {
+  useKeyboardShortcuts()
+
   return (
     <div className="app">
       <header className="header">
         <h1>My TodoList</h1>
-        <ThemeToggle />
+        <div className="header-actions">
+          <DataManager />
+          <UndoRedo />
+          <ThemeToggle />
+        </div>
       </header>
-      <main className="main">
+      <main className="main" role="main">
         <div className="top-row">
           <div className="form-section">
             <h2 className="section-title">할 일 추가</h2>
@@ -37,15 +47,22 @@ function AppContent() {
           </div>
         </div>
       </main>
+      <footer className="footer">
+        <p className="shortcuts-hint">
+          단축키: Ctrl+Z (실행취소), Ctrl+Y (다시실행), Esc (입력 취소)
+        </p>
+      </footer>
     </div>
   )
 }
 
 function App() {
   return (
-    <TodoProvider>
-      <AppContent />
-    </TodoProvider>
+    <ErrorBoundary>
+      <TodoProvider>
+        <AppContent />
+      </TodoProvider>
+    </ErrorBoundary>
   )
 }
 
